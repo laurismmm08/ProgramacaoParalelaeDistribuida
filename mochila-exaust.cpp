@@ -64,7 +64,7 @@ void buscarMelhorSol(vector<item> itens, Mochila *mochFinal) {
             }
         }
 
-		cout << sol << " " << bset << "\n";
+		//cout << sol << " " << bset << "\n";
 	} 
 }
 
