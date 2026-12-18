@@ -87,15 +87,15 @@ int main(int argc, char* argv[]) {
     mochila.sol = iniSol;
     mochila.capacidade = stoi(argv[2]);
     
-    cout << "num. itens: " << nItens << "\n";
-    cout << "cap. moch.: " << mochila.capacidade << "\n";
-    cout << "sol. ini.: " << mochila.sol << "\n";
+//    cout << "num. itens: " << nItens << "\n";
+//    cout << "cap. moch.: " << mochila.capacidade << "\n";
+//    cout << "sol. ini.: " << mochila.sol << "\n";
 
 	// mostrando os itens gerados
     for (auto it = itens.begin(); it != itens.end(); ++it){
      	//for (int i = 0; i < itens.size(); i++){
 		//cout << get<0>(itens[i]) << " " << get<1>(itens[i]) << "\n";
-		cout << get<0>(*it) << " " << get<1>(*it) << "\n";
+//		cout << get<0>(*it) << " " << get<1>(*it) << "\n";
 	}
 
     // busca pela melhor solução
