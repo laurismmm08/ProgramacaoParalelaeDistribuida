@@ -44,8 +44,26 @@ vector<item> gerarItens(int numItens) {
 */
 void buscarMelhorSol(vector<item> itens, Mochila *mochFinal) {
     int nItens = itens.size();
+    int valorMelhor = 0;
     for (int sol = 0; sol < (1 << nItens); sol++) {
 		dynamic_bitset<> bset(nItens, sol);
+
+        int pesoTotalMochila = 0;
+        int valorTotalMochila = 0;
+
+        for (int i = 0; i <nItens; i++){
+            if (bset[i]){
+                pesoTotalMochila += get<0>(itens[i]);
+
+                valorTotalMochila += get<1>(itens[i]);
+            }
+            
+            if (pesoTotalMochila <=mochFinal->capacidade && valorTotalMochila > valorMelhor){
+                valorMelhor = valorTotalMochila;
+                mochFinal ->sol = bset;
+            }
+        }
+
 		cout << sol << " " << bset << "\n";
 	} 
 }
@@ -83,6 +101,6 @@ int main(int argc, char* argv[]) {
     // busca pela melhor solução
     buscarMelhorSol(itens, &mochila);
     
-    // Mostrar a melhor solução aqui ao final da execução
+    cout << "Melhor Solução : " << mochila.sol << "\n";
 
 }
