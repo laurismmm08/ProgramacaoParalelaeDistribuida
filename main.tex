@@ -1,0 +1,172 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[portuguese, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{portuguese}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \includegraphics[width=0.26\textwidth]{IFF.png}\par\vspace{0.25cm}
+
+    \vspace{0.6cm}
+
+    {\bfseries\large INSTITUTO FEDERAL FLUMINENSE -- IFF\par}
+    {\normalsize Campus Itaperuna\par}
+    \vspace{0.4cm}
+    {\normalsize Curso: Sistemas de Informação -- 8º Período\par}
+    {\normalsize Disciplina: Programação Paralela e Distribuída\par}
+    {\normalsize Professor: Leandro Fernandes dos Santos (\texttt{leandro.f.santos@iff.edu.br})\par}
+
+    \vfill
+
+    {\bfseries\LARGE Exercício Avaliativo 2 -- A1\par}
+    \vspace{0.35cm}
+    {\large Problema da mochila por busca exaustiva\par}
+
+    \vfill
+
+    \begin{flushleft}
+        \textbf{Autores:}\\
+        Ycaro Entriel\\
+        Laura Mesa
+    \end{flushleft}
+
+    \vspace{1.2cm}
+
+    {\normalsize Itaperuna -- RJ\par}
+    {\normalsize Dezembro de 2026\par}
+\end{titlepage}
+
+\section{Introdução}
+O problema da mochila consiste em ter uma ``mochila'', ou um espaço
+determinado e fixo, no qual cabem itens com um peso e um valor.
+Como não cabem todos os itens que temos, é preciso escolher os itens
+que, somados, tenham o maior valor, mas que também não excedam o
+peso máximo da mochila ou do espaço que se tem. Cabe ressaltar que
+nem sempre a melhor escolha é colocar os itens de maior valor.
+
+Para tornar isso possível, nós fizemos a busca exaustiva, que
+consiste em verificar, para cada item, se ele entra ou fica de fora.
+Com $n$ itens, temos $2^n$ combinações para testar. O programa testa
+todas as possibilidades, descarta as que passam do peso da mochila e
+guarda a de maior valor encontrada até o momento. O custo desse
+teste é o tempo, pois, ao adicionar mais um item, o número de
+combinações dobra.
+
+Neste exercício, especificamente, colocamos uma mochila com peso
+máximo de 20 e, com a implementação da função
+\texttt{buscarMelhorSol}, vamos observar os tempos de execução
+variando a quantidade de itens de 3 até 30.  
+
+\section{Implementação}
+Cada item é uma tupla com dois valores, o peso e o valor, e esses
+valores são acessados com \texttt{get<0>} e \texttt{get<1>}.
+A mochila guarda a capacidade e a solução, que é um \textit{bitset},
+tipo uma sequência de bits em que 1 significa que o item entra e 0
+significa que não entra. A função \texttt{buscarMelhorSol} recebe uma
+lista de itens e um ponteiro para a mochila. Ela guarda quantos itens
+existem e cria o \texttt{valorMelhor}, começando em 0. Com o
+\texttt{for}, percorre os números de 0 até $2^{nItens}-1$, e cada
+número é transformado em um \textit{bitset}, que é uma combinação.
+
+Para cada combinação, o programa zera o \texttt{pesoTotalMochila} e o
+\texttt{valorTotalMochila} e percorre os itens: quando encontra 1,
+soma o peso e o valor daquele item nos totais; quando é 0, o item é
+ignorado. Para escolher a melhor solução, devemos ter duas
+condições: a) o \texttt{pesoTotalMochila} precisa caber na mochila e
+b) o \texttt{valorTotalMochila} precisa ser maior que o
+\texttt{valorMelhor} guardado até o momento. Se as duas forem
+verdadeiras, o programa atualiza o \texttt{valorMelhor} e guarda a
+combinação de itens.  
+
+ 
+\section{Metodologia das medições}
+
+As medições foram feitas em ambiente Linux no GitHub Codespaces,
+sempre mantendo o mesmo ambiente para todos os tamanhos, para
+podermos comparar os tempos. O número de itens variou de 3 até 30 e
+a capacidade da mochila ficou fixa em 20. Os prints informativos
+foram comentados para não influenciarem no tempo. Foi anotado o
+tempo \textit{user}, obtido com o comando \texttt{time} do Linux,
+com uma medição para cada número de itens.
+
+As medições foram feitas de duas formas. Primeiro, usamos um script
+\texttt{medir-tempos.sh}, que roda o programa para cada número de
+itens usando o comando \texttt{time} e grava os tempos em um arquivo
+CSV. Depois, fizemos uma conferência manual com 10, 20, 24 e 30 itens,
+também usando o comando \texttt{time}, e os tempos ficaram próximos
+dos tempos do script. Para a tabela e o gráfico do relatório,
+escolhemos os tempos do script, porque eles foram medidos em
+sequência, no mesmo ambiente, e gravados automaticamente, sem
+precisar copiar os valores um a um. Assim, não misturamos tempos de
+medições diferentes.
+
+\section{Resultados}
+
+\begin{table}[H]
+    \centering
+    \caption{Tempo de execução (\textit{user}) por número de itens, com capacidade 20.}
+    \begin{tabular}{cc@{\hspace{1.2cm}}cc}
+        \toprule
+        Itens & Tempo \textit{user} (s) & Itens & Tempo \textit{user} (s) \\
+        \midrule
+        3  & 0,001  & 17 & 0,091 \\
+        4  & 0,002  & 18 & 0,188 \\
+        5  & 0,000  & 19 & 0,403 \\
+        6  & 0,001  & 20 & 0,833 \\
+        7  & 0,001  & 21 & 1,759 \\
+        8  & 0,001  & 22 & 3,365 \\
+        9  & 0,001  & 23 & 6,980 \\
+        10 & 0,001  & 24 & 14,207 \\
+        11 & 0,001  & 25 & 28,987 \\
+        12 & 0,003  & 26 & 59,829 \\
+        13 & 0,006  & 27 & 132,713 \\
+        14 & 0,012  & 28 & 266,753 \\
+        15 & 0,022  & 29 & 546,278 \\
+        16 & 0,046  & 30 & 1.114,294 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{grafico-tempos.png}
+    \caption{Tempo de execução (\textit{user}) em função do número de itens, com capacidade 20.}
+    \label{fig:grafico-tempos}
+\end{figure}
+
+\section{Discussão e Conclusão}
+
+Os dados mostrados na tabela e no gráfico mostram tempos pequenos no
+começo, até mais ou menos 11 itens. No início, parecia zero, mas
+isso acontece por causa da precisão da medição. Depois, o tempo
+passa a dobrar a cada item adicionado, pois dobra também o número
+de combinações, o que é típico da busca exaustiva. Por exemplo,
+comparando 20 e 30 itens, o tempo saiu de 0,833 segundo para
+1.114,294 segundos, mais de mil vezes maior. Com a busca exaustiva,
+se garante a melhor solução, mas o custo em tempo aumenta com a
+quantidade de itens e pode se tornar inviável.
+
+\section*{Código-fonte}
+
+O código-fonte deste trabalho está disponível no repositório do
+GitHub:
+
+\begin{center}
+\small\url{https://github.com/laurismmm08/ProgramacaoParalelaeDistribuida}
+\end{center}
+
+
+
+\end{document}
